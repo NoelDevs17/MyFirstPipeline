@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Una página de prueba premium para demostrar la arquitectura de la aplicación.">
+  <title>Mi Primera Pipeline - Prueba Premium</title>
+  
+  <link rel="stylesheet" href="index.css">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  
+  <!-- Add Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  
+</head>
+<body>
+
+  <div class="card" id="main-card">
+    <div class="badge">Prueba Técnica</div>
+    <h1 id="title">¡Hola!</h1>
+    <p>Has iniciado con éxito tu proyecto. Este es un entorno de desarrollo moderno diseñado para la escalabilidad y el rendimiento.</p>
+    <button class="btn" id="random-btn">Acción Aleatoria</button>
+  </div>
+
+  <script>
+    const btn = document.getElementById('random-btn');
+    const title = document.getElementById('title');
+    const card = document.getElementById('main-card');
+    
+    const greetings = ["¡Hola!", "¡Bienvenido!", "¡Qué tal!", "¡Éxito!", "🚀 ¡Listo!"];
+    const colors = ["#6366f1", "#a855f7", "#ec4899", "#22c55e", "#eab308"];
+
+    btn.addEventListener('click', () => {
+      // Pick random greeting
+      const randomGreeting = greetings[Math.floor(Math.random() * greetings.length)];
+      title.innerText = randomGreeting;
+      
+      // Update background highlight randomly
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+      btn.style.backgroundColor = randomColor;
+      
+      // Some visual feedback
+      card.style.borderColor = randomColor + "66"; // with transparency
+      title.style.background = `linear-gradient(135deg, ${randomColor}, #ffffff)`;
+      title.style.backgroundClip = 'text';
+      title.style.webkitBackgroundClip = 'text';
+    });
+  </script>
+</body>
+</html>
